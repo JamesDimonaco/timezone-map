@@ -44,7 +44,7 @@ export default function PrivacyPage() {
 
         <div className="prose prose-sm prose-neutral dark:prose-invert max-w-none space-y-6">
           <p className="text-muted-foreground">
-            Last updated: April 2026
+            Last updated: December 2026
           </p>
 
           <section>
@@ -124,6 +124,14 @@ export default function PrivacyPage() {
                 site (page views, session duration, feature usage). PostHog
                 may use cookies and sends event data to its servers for
                 analytics processing.
+              </li>
+              <li>
+                <strong>Vercel Web Analytics</strong> — from our host, to count
+                page views. It sets no cookies. It records the page address,
+                the referring site, your country and city, and your device,
+                operating system and browser. Visitors are counted with a code
+                made from the request, discarded after 24 hours, and visits
+                are not tied to your IP address.
               </li>
               <li>
                 <strong>MapLibre GL</strong> — for rendering the interactive
