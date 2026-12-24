@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { cleanPresence } from "../src/lib/location";
+import { internal } from "./_generated/api";
 import { mutation, query, internalMutation } from "./_generated/server";
 
 const MAX_ACTIVE_USERS = 500;
@@ -37,6 +38,7 @@ export const getActiveUsers = query({
     const active = await ctx.db
       .query("presence")
       .withIndex("by_last_seen", (q) => q.gt("lastSeen", cutoff))
+      .order("desc")
       .take(MAX_ACTIVE_USERS);
 
     return {
@@ -61,6 +63,9 @@ export const cleanupStale = internalMutation({
 
     for (const entry of stale) {
       await ctx.db.delete(entry._id);
+    }
+    if (stale.length === CLEANUP_BATCH) {
+      await ctx.scheduler.runAfter(0, internal.presence.cleanupStale);
     }
   },
 });

@@ -160,8 +160,9 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-muted-foreground">
               The map asks your browser for your location. If you allow it, we
-              round your position to about 50 km. We send it to our server with
-              your timezone, and show it to other visitors as an anonymous dot.
+              round your position to about 50 km. We send it, with your
+              timezone, to Convex, which hosts our live map data. Other
+              visitors see it as an anonymous dot.
               We delete it within a few minutes of you closing the map. If you
               say no, we send no position.
             </p>
