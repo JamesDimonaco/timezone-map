@@ -1,7 +1,7 @@
 import { v } from "convex/values";
+import { cleanPresence } from "../src/lib/location";
 import { mutation, query, internalMutation } from "./_generated/server";
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_ACTIVE_USERS = 500;
 const STALE_MS = 60_000;
 const CLEANUP_BATCH = 500;
@@ -14,28 +14,18 @@ export const heartbeat = mutation({
     timezone: v.string(),
   },
   handler: async (ctx, args) => {
-    if (!UUID_RE.test(args.sessionId)) return;
-    if (args.fuzzedLat < -90 || args.fuzzedLat > 90) return;
-    if (args.fuzzedLng < -180 || args.fuzzedLng > 180) return;
-    if (!args.timezone.includes("/") && args.timezone !== "UTC") return;
+    const presence = cleanPresence(args);
+    if (!presence) return;
 
     const existing = await ctx.db
       .query("presence")
-      .withIndex("by_session", (q) => q.eq("sessionId", args.sessionId))
+      .withIndex("by_session", (q) => q.eq("sessionId", presence.sessionId))
       .first();
 
     if (existing) {
-      await ctx.db.patch(existing._id, {
-        fuzzedLat: args.fuzzedLat,
-        fuzzedLng: args.fuzzedLng,
-        timezone: args.timezone,
-        lastSeen: Date.now(),
-      });
+      await ctx.db.patch(existing._id, { ...presence, lastSeen: Date.now() });
     } else {
-      await ctx.db.insert("presence", {
-        ...args,
-        lastSeen: Date.now(),
-      });
+      await ctx.db.insert("presence", { ...presence, lastSeen: Date.now() });
     }
   },
 });
@@ -44,17 +34,14 @@ export const getActiveUsers = query({
   args: {},
   handler: async (ctx) => {
     const cutoff = Date.now() - STALE_MS;
-    const allActive = await ctx.db
+    const active = await ctx.db
       .query("presence")
       .withIndex("by_last_seen", (q) => q.gt("lastSeen", cutoff))
-      .collect();
-
-    const count = allActive.length;
-    const users = allActive.slice(0, MAX_ACTIVE_USERS);
+      .take(MAX_ACTIVE_USERS);
 
     return {
-      count,
-      users: users.map((u) => ({
+      count: active.length,
+      users: active.map((u) => ({
         fuzzedLat: u.fuzzedLat,
         fuzzedLng: u.fuzzedLng,
         timezone: u.timezone,

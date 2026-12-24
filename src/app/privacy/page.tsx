@@ -150,15 +150,27 @@ export default function PrivacyPage() {
               <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
                 Intl.DateTimeFormat
               </code>{" "}
-              API) to show times in your local timezone. This data stays in your
-              browser and is never sent to our servers.
+              API) to show times in your local timezone.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">
+              Your location on the live map
+            </h2>
+            <p className="text-muted-foreground">
+              The map asks your browser for your location. If you allow it, we
+              round your position to about 50 km. We send it to our server with
+              your timezone, and show it to other visitors as an anonymous dot.
+              We delete it within a few minutes of you closing the map. If you
+              say no, we send no position.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">Data retention</h2>
             <p className="text-muted-foreground">
-              We do not store personal data. Server logs are retained for a
+              Live map positions are deleted within a few minutes. Server logs are retained for a
               limited period for operational purposes and are then deleted.
               Cookies set by third-party services (Google AdSense, Analytics)
               are governed by their respective privacy policies.

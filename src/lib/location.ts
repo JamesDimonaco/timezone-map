@@ -17,3 +17,21 @@ export function getOrCreateSessionId(): string {
   }
   return id;
 }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const TIMEZONE_RE = /^(UTC|[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+)$/;
+export const MAX_TIMEZONE_LENGTH = 64;
+
+type Presence = { sessionId: string; fuzzedLat: number; fuzzedLng: number; timezone: string };
+
+/**
+ * What the presence server stores from a heartbeat, or null to refuse it. Anyone can call the
+ * mutation directly, and every visitor receives the result, so the browser's own rounding isn't enough.
+ */
+export function cleanPresence({ sessionId, fuzzedLat, fuzzedLng, timezone }: Presence): Presence | null {
+  if (!UUID_RE.test(sessionId)) return null;
+  // Written so that NaN fails too.
+  if (!(Math.abs(fuzzedLat) <= 90 && Math.abs(fuzzedLng) <= 180)) return null;
+  if (timezone.length > MAX_TIMEZONE_LENGTH || !TIMEZONE_RE.test(timezone)) return null;
+  return { sessionId, timezone, ...fuzzCoordinates(fuzzedLat, fuzzedLng) };
+}
