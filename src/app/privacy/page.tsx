@@ -64,7 +64,8 @@ export default function PrivacyPage() {
             <p className="text-muted-foreground">
               Timezones.live does not require you to create an account or provide
               any personal information. We do not collect names, email addresses,
-              or other personally identifiable information directly.
+              or other personally identifiable information directly. The live map
+              can use your location, but only if you allow it (see below).
             </p>
             <p className="text-muted-foreground mt-2">
               When you visit the site, standard server logs may record your IP
@@ -122,8 +123,8 @@ export default function PrivacyPage() {
               <li>
                 <strong>PostHog</strong> — to understand how visitors use the
                 site (page views, session duration, feature usage). PostHog
-                may use cookies and sends event data to its servers for
-                analytics processing.
+                may use cookies and sends event data, including your timezone,
+                to its servers for analytics processing.
               </li>
               <li>
                 <strong>Vercel Web Analytics</strong> — from our host, to count
@@ -150,16 +151,30 @@ export default function PrivacyPage() {
               <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
                 Intl.DateTimeFormat
               </code>{" "}
-              API) to show times in your local timezone. This data stays in your
-              browser and is never sent to our servers.
+              API) to show times in your local timezone.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">
+              Your location on the live map
+            </h2>
+            <p className="text-muted-foreground">
+              The map asks your browser for your location. If you allow it, we
+              round your position to about 50 km. We send it to Convex, which
+              hosts our live map data, with your timezone and a random ID for
+              this browser tab. Other visitors get only the rounded position,
+              shown as an anonymous dot. We delete it all within a few minutes
+              of you closing the map. If you say no, we send none of this.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">Data retention</h2>
             <p className="text-muted-foreground">
-              We do not store personal data. Server logs are retained for a
-              limited period for operational purposes and are then deleted.
+              Live map positions are deleted within a few minutes of you closing
+              the map. Server logs are retained for a limited period for
+              operational purposes and are then deleted.
               Cookies set by third-party services (Google AdSense, Analytics)
               are governed by their respective privacy policies.
             </p>
