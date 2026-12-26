@@ -46,7 +46,6 @@ export const getActiveUsers = query({
       users: active.map((u) => ({
         fuzzedLat: u.fuzzedLat,
         fuzzedLng: u.fuzzedLng,
-        timezone: u.timezone,
       })),
     };
   },

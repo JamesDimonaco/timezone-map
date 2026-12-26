@@ -18,7 +18,7 @@ export function LiveUsersLayer() {
       features: data.users.map((u, i) => ({
         type: "Feature" as const,
         id: i,
-        properties: { timezone: u.timezone },
+        properties: {},
         geometry: {
           type: "Point" as const,
           coordinates: [u.fuzzedLng, u.fuzzedLat],
